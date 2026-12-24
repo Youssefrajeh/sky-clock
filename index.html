@@ -201,7 +201,7 @@ function weather(){
     const t=Number(j.current.temperature_2m),k=Number(j.current.weather_code);
     if(from!==S.city||!isFinite(t)||!isFinite(k))return;
     const old=sky&&sky.kind;sky={t,code:k,kind:KIND(k),at:Date.now()};wxOk=true;showSky();if(old!==sky.kind)picture();
-  }).catch(()=>{if(wxOk===null)wxOk=false});
+  }).catch(()=>{if(wxOk===null)wxOk=false;wxAt=Date.now()-840000}); /* try again in a minute */
 }
 function showSky(){
   if(sky&&Date.now()-sky.at>5400000)sky=null; /* too old to trust */
