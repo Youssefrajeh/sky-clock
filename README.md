@@ -9,7 +9,6 @@ A full-screen standby clock for an iPad: time, calendar, prayer times, dhikr, an
 1. Open the link in Safari.
 2. Tap **Share > Add to Home Screen**, then open it from the new icon.
 3. Set **Settings > Display & Brightness > Auto-Lock** to **Never**.
-4. Tap the screen once each time you open it, so Safari allows the sound.
 
 ## How it works
 

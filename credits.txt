@@ -56,4 +56,3 @@ photos/p434.jpg  -  Sunset_Over_Lake_Lugano_by_Alexey_Kulik.jpg  (ubuntu-wallpap
 photos/lmc10.jpg, photos/m31.jpg, photos/n7000.jpg  -  from the Stellarium planetarium (stellarium-data package; see its CREDITS file)
 
 Weather data: Open-Meteo.com (CC BY 4.0)
-Dhikr recordings: computer voices made with Supertonic 3 (OpenRAIL-M)
