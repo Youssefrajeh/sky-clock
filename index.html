@@ -321,6 +321,18 @@ const awake=()=>{if(navigator.wakeLock&&(!lock||lock.released))navigator.wakeLoc
 addEventListener('pointerdown',awake);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();tick(true);if(Date.now()-wxAt>890000)weather()}});
 
+/* ---------- new versions: look every 10 minutes and when the page comes back, then reload once ---------- */
+const VERSION='4';
+function update(){
+  if(!window.fetch||!/github\.io$/.test(location.hostname)||fsEl()||$('set').hasAttribute('open'))return;
+  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
+    v=v.trim();if(!/^\d+$/.test(v)||v===VERSION||location.search==='?v='+v)return; /* already tried this one */
+    location.replace(location.pathname+'?v='+v);
+  }).catch(()=>{});
+}
+setInterval(update,600000);setTimeout(update,5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+
 wake();fit();tick(true);picture();
 setInterval(tick,250);
 requestAnimationFrame(loop);
